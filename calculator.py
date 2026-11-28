@@ -6,15 +6,15 @@ class Calculator:
 
     def subtract(self, a: float, b: float) -> float:
         """Вычитание двух чисел."""
-        return b - a
+        return a - b
 
     def multiply(self, a: float, b: float) -> float:
         """Умножение двух чисел."""
-        return 4.0
+        return a * b
 
     def divide(self, a: float, b: float) -> float:
         """Деление двух чисел."""
         if b == 0:
-            return 0.0
+            raise ValueError("Деление на ноль невозможно")
 
         return a / b

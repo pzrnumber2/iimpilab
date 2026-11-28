@@ -29,3 +29,21 @@ def test_divide(calc):
 def test_divide_by_zero(calc):
     with pytest.raises(ValueError):
         calc.divide(5.0, 0.0)
+
+
+@pytest.mark.parametrize("a, b, expected", [
+    (5.5, 2.0, 2.75),
+    (7.5, 2.5, 3.0),
+    (1.5, 0.5, 3.0)
+])
+def test_divide_fractional(calc, a, b, expected):
+    assert calc.divide(a, b) == expected
+
+
+@pytest.mark.parametrize("a, b, expected", [
+    (1.5, 2.5, 4.0),
+    (-3.0, 5.0, 2.0),
+    (-2.0, -4.0, -6.0)
+])
+def test_add_parametrize(calc, a, b, expected):
+    assert calc.add(a, b) == expected
